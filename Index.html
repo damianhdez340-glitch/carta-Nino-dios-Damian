@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carta Digital para Santa 🎄</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      background: linear-gradient(180deg, #0b192c 0%, #162e4d 100%);
+      color: #ffffff;
+      min-height: 100vh;
+      padding: 24px 16px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+    }
+    .container { max-width: 480px; width: 100%; z-index: 2; }
+    header { text-align: center; margin-bottom: 24px; }
+    header h1 { font-size: 1.8rem; color: #ff4d4d; text-shadow: 0 2px 10px rgba(255,77,77,0.4); }
+    header p { margin-top: 10px; font-size: 0.95rem; line-height: 1.5; color: #dce7f5; }
+    .card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 20px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    }
+    .tag {
+      display: inline-block;
+      background: #1e8449;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: bold;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .card h2 { font-size: 1.2rem; margin-bottom: 8px; color: #fff; }
+    .card p { font-size: 0.9rem; color: #cbd8e8; line-height: 1.45; margin-bottom: 16px; }
+    .btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: #e63946;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 13px;
+      border-radius: 12px;
+      transition: transform 0.15s, background 0.2s;
+    }
+    .btn:hover { background: #ff4d5a; transform: scale(1.02); }
+    footer { text-align: center; margin-top: 12px; font-size: 0.85rem; color: #9eb3cc; }
+    .snow { position: fixed; top: -10px; color: white; user-select: none; pointer-events: none; z-index: 1; animation: fall linear infinite; }
+    @keyframes fall { to { transform: translateY(105vh); } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🎄 Carta para Santa 🎅</h1>
+      <p>¡Hola Santa! Como este año aprendí a programar, hice mi carta en una página web y puse los enlaces exactos para que los elfos no se equivoquen de modelo.</p>
+    </header>
+
+    <div class="card">
+      <span class="tag">💻 Deseo Principal</span>
+      <h2>Laptop HP 15.6" Ryzen 7 (15-fc0235dx)</h2>
+      <p>La necesito para hacer mis tareas de la escuela y programar el videojuego que estoy creando sin tener que pedirle prestada su compu a mi papá.</p>
+      <a class="btn" href="https://amazon.com.mx" target="_blank">Ver modelo exacto</a>
+    </div>
+
+    <div class="card">
+      <span class="tag">👟 Deseo Extra</span>
+      <h2>Crocs Crocband™ Clog (Color Navy)</h2>
+      <p>Talla: <strong>25 MX (M7 / W9) o 26 MX (M8 / W10)</strong> — Para andar cómodo en la casa mientras programo y estudio.</p>
+      <a class="btn" href="https://crocs.com.mx" target="_blank">Ver modelo exacto</a>
+    </div>
+
+    <footer>¡Muchas gracias, Niño Dios! Feliz Navidad ✨</footer>
+  </div>
+
+  <script>
+    for (let i = 0; i < 25; i++) {
+      const s = document.createElement('div');
+      s.className = 'snow';
+      s.textContent = '❄';
+      s.style.left = Math.random() * 100 + 'vw';
+      s.style.fontSize = (Math.random() * 12 + 10) + 'px';
+      s.style.opacity = Math.random() * 0.7 + 0.3;
+      s.style.animationDuration = (Math.random() * 5 + 4) + 's';
+      s.style.animationDelay = Math.random() * 5 + 's';
+      document.body.appendChild(s);
+    }
+  </script>
+</body>
+</html>
