@@ -3,67 +3,135 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Carta Digital para Santa 🎄</title>
+  <title>Carta para el Niño Dios ✨🎄</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body {
-      background: linear-gradient(180deg, #0b192c 0%, #162e4d 100%);
+      background: radial-gradient(circle at top, #1b365d 0%, #091322 100%);
       color: #ffffff;
       min-height: 100vh;
-      padding: 24px 16px 48px;
+      padding: 28px 16px 52px;
       display: flex;
       flex-direction: column;
       align-items: center;
       overflow-x: hidden;
     }
     .container { max-width: 480px; width: 100%; z-index: 2; }
-    header { text-align: center; margin-bottom: 24px; }
-    header h1 { font-size: 1.8rem; color: #ff4d4d; text-shadow: 0 2px 10px rgba(255,77,77,0.4); }
-    header p { margin-top: 10px; font-size: 0.95rem; line-height: 1.5; color: #dce7f5; }
+    header {
+      text-align: center;
+      margin-bottom: 26px;
+      animation: fadeDown 0.8s ease-out;
+    }
+    .star-top {
+      font-size: 2.4rem;
+      display: inline-block;
+      animation: pulseStar 2s infinite ease-in-out;
+      margin-bottom: 6px;
+    }
+    header h1 {
+      font-size: 1.85rem;
+      color: #ffd166;
+      text-shadow: 0 0 16px rgba(255, 209, 102, 0.45);
+    }
+    header p {
+      margin-top: 10px;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: #dce7f5;
+    }
     .card {
       background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 18px;
+      border: 1px solid rgba(255, 209, 102, 0.25);
+      border-radius: 20px;
       padding: 20px;
       margin-bottom: 20px;
-      backdrop-filter: blur(8px);
-      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.35);
+      opacity: 0;
+      transform: translateY(20px);
+      animation: slideUp 0.7s ease-out forwards;
     }
+    .card:nth-child(2) { animation-delay: 0.25s; }
+    .card:nth-child(3) { animation-delay: 0.45s; }
     .tag {
       display: inline-block;
-      background: #1e8449;
+      background: linear-gradient(90deg, #1e8449, #27ae60);
       color: #fff;
       font-size: 0.75rem;
       font-weight: bold;
-      padding: 4px 10px;
+      padding: 5px 12px;
       border-radius: 999px;
       margin-bottom: 10px;
     }
     .card h2 { font-size: 1.2rem; margin-bottom: 8px; color: #fff; }
-    .card p { font-size: 0.9rem; color: #cbd8e8; line-height: 1.45; margin-bottom: 16px; }
+    .card p { font-size: 0.92rem; color: #d4e1f2; line-height: 1.5; margin-bottom: 16px; }
     .btn {
+      position: relative;
       display: block;
       width: 100%;
       text-align: center;
-      background: #e63946;
+      background: linear-gradient(90deg, #d62828, #e63946);
       color: #ffffff;
       text-decoration: none;
       font-weight: bold;
-      padding: 13px;
-      border-radius: 12px;
-      transition: transform 0.15s, background 0.2s;
+      padding: 14px;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(230, 57, 70, 0.4);
+      transition: transform 0.15s;
     }
-    .btn:hover { background: #ff4d5a; transform: scale(1.02); }
-    footer { text-align: center; margin-top: 12px; font-size: 0.85rem; color: #9eb3cc; }
-    .snow { position: fixed; top: -10px; color: white; user-select: none; pointer-events: none; z-index: 1; animation: fall linear infinite; }
-    @keyframes fall { to { transform: translateY(105vh); } }
+    .btn::after {
+      content: "";
+      position: absolute;
+      top: 0; left: -100%;
+      width: 60%; height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.35), transparent);
+      animation: shine 3s infinite;
+    }
+    .btn:active { transform: scale(0.97); }
+    footer {
+      text-align: center;
+      margin-top: 14px;
+      font-size: 0.9rem;
+      color: #ffd166;
+      opacity: 0;
+      animation: fadeDown 1s ease-out 0.7s forwards;
+    }
+    .particle {
+      position: fixed;
+      top: -15px;
+      user-select: none;
+      pointer-events: none;
+      z-index: 1;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(105vh) rotate(360deg); }
+    }
+    @keyframes pulseStar {
+      0%, 100% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 6px #ffd166); }
+      50% { transform: scale(1.18) rotate(8deg); filter: drop-shadow(0 0 16px #ffd166); }
+    }
+    @keyframes slideUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes shine {
+      0% { left: -100%; }
+      40%, 100% { left: 150%; }
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <h1>🎄 Carta para Santa 🎅</h1>
-      <p>¡Hola Santa! Como este año aprendí a programar, hice mi carta en una página web y puse los enlaces exactos para que los elfos no se equivoquen de modelo.</p>
+      <div class="star-top">🌟</div>
+      <h1>Carta para el Niño Dios 🎄</h1>
+      <p>¡Hola Niño Dios! Como este año aprendí a programar, hice mi carta en una página web y puse los enlaces exactos para que no haya pierde con los modelos.</p>
     </header>
 
     <div class="card">
@@ -76,24 +144,25 @@
     <div class="card">
       <span class="tag">👟 Deseo Extra</span>
       <h2>Crocs Crocband™ Clog (Color Navy)</h2>
-      <p>Talla: <strong>25 MX (M7 / W9) o 26 MX (M8 / W10)</strong> — Para andar cómodo en la casa mientras programo y estudio.</p>
-      <a class="btn" href="https://crocs.com.mx/products/11016-410-sandalia-unisex-adult-calzado-crocs-navy-410-m4w6?variant=37058836463778">Ver modelo exacto</a>
+      <p>Talla: <strong>25 MX (M7 / W9) o 26 MX (M8 / W10)</strong> — Las sharklas que tengo las voy a dejar para bañarme y estas Crocs usarlas como pantuflas en la casa, estas sí me las voy a poner.</p>
+      <a class="btn" href="https://crocs.com.mx">Ver modelo exacto</a>
     </div>
 
-    <footer>¡Muchas gracias, Santa! Feliz Navidad ✨</footer>
+    <footer>¡Muchas gracias, Niño Dios! Feliz Navidad ✨</footer>
   </div>
 
   <script>
-    for (let i = 0; i < 25; i++) {
-      const s = document.createElement('div');
-      s.className = 'snow';
-      s.textContent = '❄';
-      s.style.left = Math.random() * 100 + 'vw';
-      s.style.fontSize = (Math.random() * 12 + 10) + 'px';
-      s.style.opacity = Math.random() * 0.7 + 0.3;
-      s.style.animationDuration = (Math.random() * 5 + 4) + 's';
-      s.style.animationDelay = Math.random() * 5 + 's';
-      document.body.appendChild(s);
+    const icons = ['❄', '✨', '⭐', '❄'];
+    for (let i = 0; i < 32; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.textContent = icons[Math.floor(Math.random() * icons.length)];
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.fontSize = (Math.random() * 12 + 10) + 'px';
+      p.style.opacity = Math.random() * 0.7 + 0.3;
+      p.style.animationDuration = (Math.random() * 5 + 4) + 's';
+      p.style.animationDelay = Math.random() * 5 + 's';
+      document.body.appendChild(p);
     }
   </script>
 </body>
